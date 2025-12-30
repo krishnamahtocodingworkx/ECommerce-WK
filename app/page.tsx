@@ -2,7 +2,7 @@ import Dropdown from "@/components/dropdown";
 import Header from "@/components/header";
 import { STRINGS } from "@/utils/string";
 import Categories from "@/data/categories.json"
-import Products from "@/data/products.json"
+import ProductsCards from "@/components/products";
 
 
 
@@ -13,12 +13,7 @@ export default function Home() {
       <section>
         {/* <Dropdown   /> */}
       </section>
-      <section>
-        {/* Product List */}
-        {
-          
-        }
-      </section>
+      <ProductsCards />
     </div>
   );
 }

@@ -18,7 +18,6 @@ const productsSlice = createSlice({
     initialState,
     reducers: {
         fetchProductsStart(state) {
-            state.loading = true;
         },
         sortByHandler(state, action) {
             state.sortBy = action.payload;
