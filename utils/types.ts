@@ -18,5 +18,6 @@ export interface ProductSliceType {
     products: Product[];
     sortBy: ProductSortOption;
     category: ProductCategory;
+    search: string;
     loading: boolean;
 }

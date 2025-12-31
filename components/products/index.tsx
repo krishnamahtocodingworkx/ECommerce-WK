@@ -8,7 +8,6 @@ import Ratings from '../rating';
 
 const ProductsCards = () => {
     const { products } = useSelector((state: RootState) => state.products);
-    // console.log("products :", products);
     return (
         <section className='products-cards-container'>
             {
@@ -16,13 +15,13 @@ const ProductsCards = () => {
                     const { image, title, description, category, rating, price } = product;
                     return (
                         <div key={i + product.id} className='product-card'>
-                            <Image src={image} alt='product' width={400} height={50} className='product-image' />
+                            <Image src={image} alt='product' width={400} height={400} className='product-image' />
                             <div className='product-details'>
                                 <p className='title'>{title}</p>
                                 <p className='category'>{category}</p>
-                                <p className='category'>{description.length > 75 ? description.substring(0, 75) + "..." : description}</p>
-                                <p className='flex'><Ratings value={rating.rate} />{rating.count}</p>
-                                <p>{price}</p>
+                                <p className='category'>{description.length > 70 ? description.substring(0, 70) + "..." : description}</p>
+                                <p className='flex items-center gap-2 category'><Ratings value={rating.rate} />{"(" + rating.count + ")"}</p>
+                                <p className='title mt-1'>${price}</p>
                             </div>
                         </div>
                     )

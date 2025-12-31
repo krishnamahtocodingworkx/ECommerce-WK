@@ -8,6 +8,7 @@ const initialState: ProductSliceType = {
     products: Products,
     sortBy: ProductSortOption.PRICE_LOW_TO_HIGH,
     category: ProductCategory.ALL,
+    search: "",
     loading: false
 }
 
@@ -24,10 +25,13 @@ const productsSlice = createSlice({
         },
         categoryHandler(state, action) {
             state.category = action.payload;
+        },
+        searchHandler(state, action) {
+            state.search = action.payload;
         }
     }
 });
 
 
-export const { fetchProductsStart } = productsSlice.actions;
+export const { fetchProductsStart, sortByHandler, categoryHandler, searchHandler } = productsSlice.actions;
 export default productsSlice.reducer;
