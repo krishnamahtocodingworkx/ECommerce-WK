@@ -2,8 +2,14 @@
   display: flex;
   gap: 6px;
   width: fit-content;
-  /* max-width: 150px; */
   align-items: center;
+}
+
+@media (max-width: 480px) {
+  .dropdown-wrapper {
+    /* width: 100%; */
+    /* justify-content: space-around; */
+  }
 }
 
 .dropdown-select {

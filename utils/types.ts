@@ -15,9 +15,9 @@ export type Product = {
 
 
 export interface ProductSliceType {
+    allProducts: Product[];
     products: Product[];
     sortBy: ProductSortOption;
     category: ProductCategory;
     search: string;
-    loading: boolean;
 }
