@@ -2,12 +2,16 @@
 
 import React, { ReactNode } from 'react'
 import { Provider } from "react-redux";
-import { store } from ".";
+import { persistor, store } from ".";
+import { PersistGate } from "redux-persist/integration/react";
+
 
 const ReduxProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     return (
         <Provider store={store}>
-            {children}
+            <PersistGate loading={null} persistor={persistor}>
+                {children}
+            </PersistGate>
         </Provider>
     )
 }

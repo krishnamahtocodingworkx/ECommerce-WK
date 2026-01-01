@@ -21,3 +21,11 @@ export interface ProductSliceType {
     category: ProductCategory;
     search: string;
 }
+
+export interface CartSliceType {
+    products: {
+        product: Product;
+        quantity: number;
+    }[];
+    totalAmount: number;
+}
