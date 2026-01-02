@@ -4,6 +4,11 @@ import Image from 'next/image';
 import Ratings from '@/components/rating';
 import ProductActions from '@/components/productActions';
 
+export async function generateStaticParams() {
+    return Products.map((product) => ({
+        id: product.id.toString(),
+    }));
+}
 
 export default async function ProductDetailPage({
     params,
