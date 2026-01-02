@@ -21,14 +21,14 @@ export default async function ProductDetailPage({
 
                 <div className='md:w-1/2 w-full flex flex-col gap-4'>
                     <span className=' w-fit bg-gray-200 text-gray-900 px-3 py-1 text-sm font-semibold rounded-2xl'>{category}</span>
-                    <h2 className='text-4xl font-nunito font-semibold text-gray-600'>{title}</h2>
+                    <h2 className='heading'>{title}</h2>
                     <p className='font-bold text-2xl  '>${price}</p>
                     <p className='flex items-center gap-2 category'><Ratings value={rating.rate} />{rating.rate + " "}{" (" + rating.count + " reviews)"}</p>
                     <hr />
                     <p className='font-bold text-xl'>Description</p>
-                    <p className='font-semibold  text-gray-600 font-nunito'>{description}</p>
+                    <p className='description'>{description}</p>
                     <hr />
-                    <ProductActions />
+                    <ProductActions product={product} />
                 </div>
             </div>
             <p className='text-center '>© 2024 Ecommerce Store all right reserved.</p>

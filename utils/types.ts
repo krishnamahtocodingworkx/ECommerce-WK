@@ -28,4 +28,6 @@ export interface CartSliceType {
         quantity: number;
     }[];
     totalAmount: number;
+    subTotal: number;
+    tax: number;
 }
