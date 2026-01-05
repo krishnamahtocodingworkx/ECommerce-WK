@@ -24,7 +24,7 @@ const Filters = () => {
 
     return (
         <section className='filters-container'>
-            <Dropdown value={category} changeHandler={filterChangeHandler} options={["All", ...Categories]} label='Filter' />
+            <Dropdown value={category} changeHandler={filterChangeHandler} options={Categories} label='Filter' />
             <input className='input-field' placeholder='Search...' value={search} onChange={searchChangeHandler} />
             <Dropdown value={sortBy} changeHandler={sortChangeHandler} options={Object.values(ProductSortOption)} label='Sort By' />
         </section>

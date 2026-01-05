@@ -1,5 +1,5 @@
 export enum ProductCategory {
-    ALL = "",
+    ALL = "All",
     ELECTRONICS = "electronics",
     JEWELERY = "jewelery",
     MENS_CLOTHING = "men's clothing",
