@@ -41,6 +41,9 @@
   .description {
     @apply font-semibold  text-gray-600 font-nunito;
   }
+  .error-container {
+    @apply p-10 w-full h-[50vh] flex justify-center items-center text-red-400;
+  }
 }
 
 body {
@@ -225,4 +228,28 @@ body {
   border-radius: 5px;
   background: var(--gray-100);
   cursor: pointer;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--gray-700);
+  border-bottom-color: var(--gray-300);
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

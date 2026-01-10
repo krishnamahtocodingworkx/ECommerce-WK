@@ -1,14 +1,23 @@
-import Products from '@/data/products.json';
 import Header from '@/components/header';
 import Image from 'next/image';
 import Ratings from '@/components/rating';
 import ProductActions from '@/components/productActions';
+import { getAllProducts, getProductById } from '@/utils/api';
+import { Product } from '@/utils/types';
+import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
-    return Products.map((product) => ({
-        id: product.id.toString(),
-    }));
+    try {
+        const products = await getAllProducts();
+        return products.map((product: Product) => ({
+            id: product.id.toString(),
+        }));
+    } catch (error) {
+        console.error("Error generating static params:", error);
+        return [];
+    }
 }
+
 
 export default async function ProductDetailPage({
     params,
@@ -16,7 +25,15 @@ export default async function ProductDetailPage({
     params: Promise<{ id: string }>;
 }) {
     const { id } = await params;
-    const product = Products.filter(p => p.id === parseInt(id as string))[0];
+    let product;
+
+    try {
+        product = await getProductById(id);
+    } catch (error) {
+        console.log("Error fetching product details:", error);
+        notFound();
+    }
+
     const { image, title, description, price, rating, category, } = product;
     return (
         <section className="main-wrapper">

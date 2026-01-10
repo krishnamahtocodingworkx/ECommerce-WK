@@ -20,6 +20,8 @@ export interface ProductSliceType {
     sortBy: ProductSortOption;
     category: ProductCategory;
     search: string;
+    loading: boolean;
+    error: string | null;
 }
 
 export interface CartSliceType {

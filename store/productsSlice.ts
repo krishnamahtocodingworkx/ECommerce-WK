@@ -1,14 +1,16 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ProductCategory, ProductSortOption } from "@/utils/enum";
-import { ProductSliceType, Product } from "@/utils/types";
-import Products from "../data/products.json";
+import { ProductSliceType } from "@/utils/types";
+import { fetchProducts } from "./products/productsThunk";
 
 const initialState: ProductSliceType = {
-    allProducts: Products as Product[],
-    products: Products.sort((a, b) => a.price - b.price) as Product[],
+    allProducts: [],
+    products: [],
     sortBy: ProductSortOption.PRICE_LOW_TO_HIGH,
     category: ProductCategory.ALL,
     search: "",
+    loading: false,
+    error: null,
 };
 
 /**
@@ -92,6 +94,20 @@ const productsSlice = createSlice({
             applyFiltersAndSort(state);
         },
     },
+    extraReducers(builder) {
+        builder.addCase(fetchProducts.pending, (state) => {
+            state.loading = true;
+        })
+        builder.addCase(fetchProducts.fulfilled, (state, action) => {
+            state.loading = false;
+            state.allProducts = action.payload;
+            applyFiltersAndSort(state);
+        });
+        builder.addCase(fetchProducts.rejected, (state, action) => {
+            state.loading = false;
+            state.error = action.payload?.message || "Something went wrong";
+        });
+    }
 });
 
 export const {
